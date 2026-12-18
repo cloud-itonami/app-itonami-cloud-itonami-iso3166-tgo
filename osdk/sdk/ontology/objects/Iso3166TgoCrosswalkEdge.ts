@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ArcopProcurementFile } from './ArcopProcurementFile.js';
-import type { TogoBusinessEntity } from './TogoBusinessEntity.js';
+import type { Iso3166TgoConceptNode } from './Iso3166TgoConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OhadaStatuteProvision {
+export namespace Iso3166TgoCrosswalkEdge {
   export type PropertyKeys =
-    | 'articleNumber'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isInForce'
-    | 'provisionId'
-    | 'statuteReference'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableProvisions: TogoBusinessEntity.ObjectSet;
-    readonly governingProvisions: ArcopProcurementFile.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166TgoConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArticleNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly articleNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +58,9 @@ export namespace OhadaStatuteProvision {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,21 +82,33 @@ export namespace OhadaStatuteProvision {
     /**
      *   property status: active
      *
-     *   display name: 'IsInForce'
+     *   display name: 'MappingRelation'
      */
-    readonly isInForce: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provisionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteReference'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly statuteReference: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,35 +124,35 @@ export namespace OhadaStatuteProvision {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OhadaStatuteProvision, OhadaStatuteProvision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166TgoCrosswalkEdge, Iso3166TgoCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OhadaStatuteProvision.Props = keyof OhadaStatuteProvision.Props,
-  > = $Osdk.Instance<OhadaStatuteProvision, OPTIONS, K>;
+    K extends keyof Iso3166TgoCrosswalkEdge.Props = keyof Iso3166TgoCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166TgoCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OhadaStatuteProvision.Props = keyof OhadaStatuteProvision.Props,
+    K extends keyof Iso3166TgoCrosswalkEdge.Props = keyof Iso3166TgoCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OhadaStatuteProvision extends $ObjectTypeDefinition {
+export interface Iso3166TgoCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OhadaStatuteProvision';
-  primaryKeyApiName: 'provisionId';
+  apiName: 'Iso3166TgoCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OhadaStatuteProvision.ObjectSet;
-    props: OhadaStatuteProvision.Props;
-    linksType: OhadaStatuteProvision.Links;
-    strictProps: OhadaStatuteProvision.StrictProps;
-    requiredProps: 'provisionId';
-    apiName: 'OhadaStatuteProvision';
-    description: 'A specific provision from the OHADA Uniform Act on Commercial Law or related statutes applicable to Togolese market-entry compliance.';
-    displayName: 'OHADA Statute Provision';
+    objectSet: Iso3166TgoCrosswalkEdge.ObjectSet;
+    props: Iso3166TgoCrosswalkEdge.Props;
+    linksType: Iso3166TgoCrosswalkEdge.Links;
+    strictProps: Iso3166TgoCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166TgoCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-TGO concepts to external registries.';
+    displayName: 'ISO3166-TGO Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,30 @@ export interface OhadaStatuteProvision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableProvisions: $ObjectMetadata.Link<TogoBusinessEntity, true>;
-      governingProvisions: $ObjectMetadata.Link<ArcopProcurementFile, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166TgoConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'provisionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArticleNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      articleNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,9 +193,9 @@ export interface OhadaStatuteProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +217,33 @@ export interface OhadaStatuteProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsInForce'
+       *   display name: 'MappingRelation'
        */
-      isInForce: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionId'
+       *   display name: 'OntologyVerificationState'
        */
-      provisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteReference'
+       *   display name: 'RepositoryAnchorId'
        */
-      statuteReference: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,21 +257,21 @@ export interface OhadaStatuteProvision extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OhadaStatuteProvision';
+    rid: 'ri.Iso3166TgoCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'provisionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OhadaStatuteProvision = {
+export const Iso3166TgoCrosswalkEdge = {
   type: 'object',
-  apiName: 'OhadaStatuteProvision',
+  apiName: 'Iso3166TgoCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'provisionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OhadaStatuteProvision',
+    rid: 'ri.Iso3166TgoCrosswalkEdge',
   },
-} satisfies OhadaStatuteProvision & { internalDoNotUseMetadata: { rid: string } } as OhadaStatuteProvision;
+} satisfies Iso3166TgoCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166TgoCrosswalkEdge;
