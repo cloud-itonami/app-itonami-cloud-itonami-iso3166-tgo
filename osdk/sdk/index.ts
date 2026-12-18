@@ -1,23 +1,16 @@
-export {
-  advanceMarketEntryPhase,
-  initiateCfeProcedure,
-  recordDnccpAudit,
-  registerTogoEntity,
-  submitArcopProcurement,
-  validateStatuteProvision,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ArcopProcurementFile,
-  CfeRegistrationProcedure,
-  DnccpAuditRecord,
-  MarketEntryPhase,
-  OhadaStatuteProvision,
-  TogoBusinessEntity,
+  RepositoryAnchor,
+  Iso3166TgoConceptNode,
+  Iso3166TgoCrosswalkEdge,
+  Iso3166TgoReceipt,
+  Iso3166TgoSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
